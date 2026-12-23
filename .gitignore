@@ -1,0 +1,29 @@
+# CMake / build outputs
+/build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+build.ninja
+.ninja_*
+Makefile
+*.o
+*.a
+*.so
+to-chinese_autogen/
+install_manifest.txt
+CPackConfig.cmake
+CPackSourceConfig.cmake
+
+# Packages
+*.deb
+*.rpm
+*.AppImage
+
+# User config with real API keys (never commit)
+config.toml
+
+# Editor / OS
+.vscode/
+.idea/
+*.user
+.DS_Store

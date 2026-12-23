@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    if command -v update-desktop-database >/dev/null 2>&1; then
+        update-desktop-database -q /usr/share/applications || true
+    fi
+    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+        gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+    fi
+    echo "================================================================"
+    echo "to-chinese 安装完成！"
+    echo "1) 绑定 GNOME 快捷键 (默认 Alt+Q 触发框选翻译):"
+    echo "   /usr/share/to-chinese/scripts/setup-gnome-shortcut.sh '<Alt>q'"
+    echo "2) 若希望待机 0 MB（无托盘、无划词监听），快捷键命令可改为:"
+    echo "   to-chinese --capture --oneshot"
+    echo "3) 启动托盘守护进程（支持划词复制自动翻译与托盘菜单）:"
+    echo "   to-chinese &"
+    echo "================================================================"
+fi
+
+exit 0

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=to-chinese
+Name[zh_CN]=to-chinese 英译中
+GenericName=Screen OCR & Clipboard Translator
+GenericName[zh_CN]=轻量屏幕框选与划词翻译工具
+Comment=Ultra-low-memory English to Chinese translator for Ubuntu X11
+Comment[zh_CN]=极低待机内存的 Ubuntu 框选截图与划词复制英译中工具
+Exec=/usr/bin/to-chinese
+Icon=to-chinese
+Terminal=false
+Categories=Utility;Office;
+Keywords=translate;ocr;english;chinese;
+StartupNotify=false

@@ -1,0 +1,61 @@
+# to-chinese 示例配置文件
+# 首次运行程序会自动在 ~/.config/to-chinese/config.toml 生成配置文件
+
+[general]
+autostart = false
+
+[ui]
+theme = "dark"              # "dark" 或 "light"
+font_size = 11
+opacity = 0.94
+popup_width = 420
+popup_height = 320
+auto_close_on_focus_loss = true
+
+[clipboard]
+auto_translate_on_copy = true       # 划词 Ctrl+C 自动翻译
+auto_translate_on_selection = false # X11 鼠标选中即译（无需按 Ctrl+C）
+debounce_ms = 300
+max_length = 2000
+
+[ocr]
+tesseract_path = "tesseract"
+language = "eng"
+tessdata_dir = ""           # 留空自动优先使用随包离线 eng.traineddata，其次系统路径
+psm = 6
+auto_invert_dark = true     # 自动反色暗黑模式终端/IDE 截图提升识别率
+upscale_small_image = true  # 自动放大微小字体截图提升识别率
+
+[translate]
+preferred_engine = "auto"   # "auto" | "youdao" | "glm" | "free_bing" | "free_mymemory" | "free_google" | "local_llm" | "offline"
+fallback_order = ["youdao", "glm", "free_bing", "free_mymemory", "free_google", "local_llm", "offline"]
+network_timeout_ms = 10000
+
+[translate.youdao]
+# 有道智云文本翻译 (官方 API v3)
+enabled = true
+api_url = "https://openapi.youdao.com/api"
+app_key = ""                # 填你的有道「应用ID」
+app_secret = ""             # 填你的有道「应用密钥」
+timeout_ms = 12000
+
+[translate.glm]
+enabled = true
+api_url = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
+model = "glm-4.7-flash"
+api_key = ""                # 填智谱 API Key，或设置环境变量 BIGMODEL_API_KEY
+disable_thinking = true     # 关闭思考链加速翻译响应（1~2 秒）
+stream = true               # 流式输出译文
+timeout_ms = 15000
+
+[translate.local_llm]
+# 可利用本机 RTX 4060 运行 Ollama (例如: ollama run qwen2.5:3b) 作为高质量离线翻译兜底
+enabled = false
+api_url = "http://127.0.0.1:11434/v1/chat/completions"
+model = "qwen2.5:3b"
+api_key = ""
+timeout_ms = 20000
+
+[translate.offline]
+dict_path = ""              # 留空使用内置 /usr/share/to-chinese/dict/en_zh_core.tsv（也可替换为完整 TSV 词典）
+custom_command = ""         # 可选：自定义本地离线翻译命令（从 stdin 读英文，stdout 吐中文）
